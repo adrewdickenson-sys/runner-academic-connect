@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Runner Academic Connect · Advisor Workspace</title>
+  <style>
+
+:root {
+  color-scheme: light;
+  font: 15px/1.5 'DM Sans', system-ui, sans-serif;
+  color: #172b45;
+  background: #f3f6fb;
+  --navy: #003594;
+  --deep: #001a70;
+  --gold: #ffc72c;
+  --muted: #596b80;
+  --line: #e1e8f1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #0055cf; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+.app-shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: linear-gradient(165deg, #003594, #001a70); color: #fff; display: flex; flex-direction: column; padding: 32px 18px 22px; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 10px; text-decoration: none; font: 800 19px/1.2 Manrope, sans-serif; letter-spacing: .05em; }
+.brand-mark { display: grid; place-items: center; min-width: 42px; height: 45px; border-radius: 13px; color: #001a70; background: var(--gold); font-size: 29px; position: relative; }
+.brand-mark span { font-size: 16px; position: absolute; right: 4px; top: 1px; }
+.brand-sub { display: block; font: 500 9px/1.8 'DM Sans', sans-serif; letter-spacing: .13em; color: #d8e4ff; margin-top: 5px; }
+.workspace-label { font-size: 10px; font-weight: 600; letter-spacing: .12em; color: #c3d5ff; margin: 48px 14px 15px; }
+nav { display: grid; gap: 8px; }
+.nav-item { display: flex; align-items: center; gap: 11px; text-align: left; border: 0; width: 100%; background: transparent; border-radius: 12px; text-decoration: none; color: #e0eaff; padding: 14px 13px; font-size: 13px; min-height: 48px; transition: background .18s; }
+.nav-item span { font-size: 20px; width: 22px; text-align: center; }
+.nav-item.active { color: #001a70; background: var(--gold); font-weight: 700; box-shadow: 0 6px 20px #00145b20; }
+.nav-item:hover:not(.active) { background: #ffffff18; }
+.sidebar-note { margin: auto 12px 32px; padding-top: 72px; }
+.small-kicker { color: #ffdb79; font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+.sidebar-note p { font: 600 24px/1.45 Manrope, sans-serif; letter-spacing: -.5px; margin: 14px 0; }
+.sidebar-note > span:last-child { display: block; font-size: 12px; line-height: 1.8; color: #d1dfff; }
+.advisor-account { display: flex; align-items: center; gap: 12px; border-top: 1px solid #ffffff2b; padding: 22px 8px 0; font-size: 13px; }
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: #ffffff1c; font-size: 12px; font-weight: 700; }
+.advisor-account small { display: block; font-size: 11px; color: #d0dfff; margin-top: 3px; }
+.page-shell { min-width: 0; background: radial-gradient(ellipse at 100% 0%, #e4edff 0, transparent 45%), #f3f6fb; }
+.topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 23px 34px; background: #ffffffd9; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.topbar strong { font-weight: 600; color: #253b58; }
+.slash { color: #9aa9bb; padding: 0 12px; }
+.demo-badge { display: inline-flex; align-items: center; gap: 8px; color: #344f7d; background: #e9f0fd; padding: 7px 12px; border-radius: 30px; font-size: 12px; font-weight: 500; }
+.demo-badge span { width: 6px; height: 6px; border-radius: 50%; background: #3865b6; }
+main { max-width: 1560px; margin: auto; padding: 30px 34px; }
+.heading-row { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 33px 34px; border-radius: 22px; background: linear-gradient(125deg, transparent 0 70%, #ffffff08 70% 82%, transparent 82%), linear-gradient(110deg, #003594, #001a70); color: #fff; position: relative; overflow: hidden; }
+.heading-row::after { content: ''; position: absolute; top: 0; right: 30px; width: 55px; height: 5px; border-radius: 0 0 5px 5px; background: var(--gold); }
+.eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; margin-bottom: 12px; }
+.heading-row .eyebrow { color: #ffdc7b; }
+h1 { font: 800 clamp(29px, 3.1vw, 47px)/1.15 Manrope, sans-serif; letter-spacing: -1.8px; }
+h1 span { color: var(--gold); }
+.intro { font-size: 13px; color: #e1eaff; margin-top: 17px; max-width: 420px; line-height: 1.7; }
+.hero-action { flex-shrink: 0; display: grid; gap: 12px; }
+.hero-caption { font-size: 11px; color: #d7e5ff; }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 14px; text-align: center; padding: 12px 18px; min-height: 46px; border-radius: 11px; border: 1px solid transparent; text-decoration: none; font-size: 13px; font-weight: 600; transition: background .18s, box-shadow .18s; }
+.primary { background: var(--navy); color: #fff; }
+.primary:hover { background: #001a70; box-shadow: 0 4px 12px #0035941c; }
+.heading-row .primary { background: var(--gold); color: #001a70; }
+.heading-row .primary:hover { background: #ffdb71; }
+.secondary { background: #fff; border-color: #d4dfed; color: #123e80; }
+.secondary:hover { background: #edf3ff; }
+.sync-strip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 21px 2px; font-size: 11px; color: var(--muted); }
+.sync-strip > span:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #2d8069; margin-right: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: 0 3px 12px #102c5503; position: relative; }
+.stat::after { content: ''; position: absolute; top: 23px; right: 23px; width: 9px; height: 9px; background: #d3dff5; border-radius: 3px; }
+.stat:nth-child(2)::after { background: #ffc72c; }
+.stat:nth-child(3)::after { background: #b3c3d9; }
+.stat > span { font-size: 12px; color: #455c76; }
+.stat strong { display: block; font: 800 37px/1.2 Manrope, sans-serif; letter-spacing: -1px; color: #0c2d64; margin: 13px 0 9px; }
+.stat small { font-size: 11px; color: var(--muted); display: block; line-height: 1.6; }
+.review-workspace { display: grid; grid-template-columns: 260px minmax(0,1fr); align-items: start; gap: 20px; }
+.roster-panel { padding: 22px 16px 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; min-width: 0; }
+.panel-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; margin-bottom: 22px; }
+.panel-title h2 { font: 700 17px Manrope, sans-serif; letter-spacing: -.4px; }
+.panel-title > span { font-size: 11px; color: #526b88; background: #edf2fa; border-radius: 20px; padding: 4px 8px; white-space: nowrap; }
+.search-label, .filter-label { display: block; font-size: 11px; font-weight: 500; color: #52657b; margin-bottom: 7px; }
+input, select { width: 100%; background: #f6f8fc; border: 1px solid #dce4ef; border-radius: 9px; padding: 11px 10px; font-size: 12px; min-height: 44px; }
+input::placeholder { color: #63768f; }
+input:focus, select:focus { background: #fff; }
+.roster-fields { display: grid; gap: 9px; grid-template-columns: 1fr 1fr; margin-top: 13px; }
+.roster-fields label { min-width: 0; margin: 0; }
+.roster-fields select { margin-top: 7px; font-size: 11px; padding-left: 6px; padding-right: 4px; }
+.athlete-list { display: grid; gap: 6px; margin-top: 18px; }
+.athlete-button { display: flex; align-items: center; text-align: left; gap: 10px; width: 100%; padding: 12px 9px; border: 1px solid transparent; border-radius: 12px; background: transparent; min-height: 66px; transition: background .15s; }
+.athlete-button:hover { background: #f0f4fc; }
+.athlete-button[aria-pressed=true] { background: #ebf1ff; border-color: #bdcff5; }
+.athlete-avatar { width: 34px; height: 38px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; color: #003594; background: #edf2fb; font-size: 11px; font-weight: 700; }
+.athlete-button[aria-pressed=true] .athlete-avatar { background: #003594; color: #fff; }
+.athlete-identity { min-width: 0; }
+.athlete-button strong { font-size: 12px; letter-spacing: -.2px; }
+.athlete-button small { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; margin-top: 4px; }
+.athlete-indicator { display: grid; place-items: center; margin-left: auto; color: #80500c; background: #fff0cc; border-radius: 50%; min-width: 18px; height: 18px; font-size: 10px; font-weight: 700; }
+.roster-pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 15px; margin-top: 14px; font-size: 11px; color: var(--muted); }
+.roster-pagination button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #dae3ef; background: #fff; font-size: 17px; }
+.roster-pagination button:hover:not(:disabled) { background: #edf2ff; }
+.roster-pagination button:disabled { opacity: .35; }
+.empty-state { font-size: 13px; color: var(--muted); padding: 25px 10px; }
+.detail-panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 27px 26px 0; min-width: 0; scroll-margin-top: 20px; }
+.detail-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.detail-heading .eyebrow { font-size: 9px; margin-bottom: 9px; }
+.detail-heading h2 { font: 800 29px/1.3 Manrope, sans-serif; letter-spacing: -.7px; }
+#athlete-meta { font-size: 12px; margin-top: 8px; line-height: 1.7; }
+.read-only { font-size: 10px; padding: 6px 10px; border-radius: 30px; background: #edf2ff; color: #003594; font-weight: 500; white-space: nowrap; }
+.muted { color: var(--muted); }
+.athlete-insight { font-size: 12px; line-height: 1.7; padding: 12px 14px; border-radius: 10px; margin-top: 23px; }
+.athlete-insight.attention { background: #fff6e2; color: #78500e; }
+.athlete-insight.clear { background: #edf6f2; color: #28644f; }
+.detail-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 0 17px; }
+h3 { font-size: 15px; font-weight: 700; letter-spacing: -.2px; }
+.small { font-size: 11px; line-height: 1.8; margin-top: 5px; }
+.snapshot-label { font-size: 11px; color: var(--muted); min-width: 140px; }
+.snapshot-label select { display: block; margin-top: 5px; font-size: 12px; padding: 8px 9px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+caption { text-align: left; }
+th { color: #5b708a; font-size: 10px; font-weight: 500; padding: 13px 10px; background: #f6f8fc; text-align: left; }
+td { padding: 19px 10px; border-bottom: 1px solid #e9eef5; font-variant-numeric: tabular-nums; }
+td:not(:first-child) { white-space: nowrap; }
+td:first-child { min-width: 125px; }
+.course-code { display: block; font-weight: 700; font-size: 12px; }
+.course-name { display: block; color: var(--muted); font-size: 10px; margin-top: 5px; line-height: 1.6; }
+.grade-value { font-weight: 700; font-size: 15px; color: #132e58; }
+.delta { font-size: 11px; }
+.delta.up { color: #267158; }
+.delta.down { color: #a34332; }
+.pill { display: inline-block; padding: 5px 8px; border-radius: 7px; font-size: 10px; font-weight: 500; }
+.pill.available { background: #edf6f2; color: #28644f; }
+.pill.review { background: #fff1d7; color: #80510b; }
+.pill.unavailable { background: #edf1f7; color: #52657b; }
+.detail-footer { display: flex; align-items: flex-start; gap: 9px; font-size: 11px; line-height: 1.8; color: var(--muted); margin: 18px 0 24px; }
+.info-symbol { display: grid; place-items: center; background: #edf2fb; min-width: 19px; height: 19px; border-radius: 50%; font-size: 11px; margin-top: 1px; }
+.support-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.page-footer { display: flex; align-items: flex-start; gap: 15px; margin-top: 26px; font-size: 11px; line-height: 1.8; color: var(--muted); }
+.page-footer strong { white-space: nowrap; color: #344c69; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+dialog { width: calc(100% - 40px); max-width: 1100px; max-height: 90vh; border: 1px solid var(--line); border-radius: 22px; padding: 30px; color: #172b45; background: #fff; box-shadow: 0 30px 100px #001a7033; }
+dialog::backdrop { background: #00144c80; backdrop-filter: blur(5px); }
+.report-toolbar, .report-options, .report-actions { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.report-toolbar h2 { font: 800 27px/1.3 Manrope, sans-serif; letter-spacing: -.8px; }
+.icon-button { border: 1px solid var(--line); background: #f6f8fc; min-width: 44px; height: 44px; border-radius: 13px; font-size: 25px; }
+.report-options { margin: 25px 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.report-options label { display: grid; gap: 7px; min-width: 185px; font-size: 12px; color: var(--muted); }
+.report-filters { display: flex; flex-wrap: wrap; gap: 14px; min-width: 0; }
+.report-filters label { flex: 1; min-width: min(185px, 100%); }
+#report-dialog .report-options { flex-wrap: wrap; }
+.report-section { margin: 25px 0; break-inside: avoid; }
+.report-section h3 { font-size: 17px; margin-bottom: 7px; }
+.report-section > p, .report-meta { font-size: 12px; color: var(--muted); line-height: 1.9; margin-bottom: 15px; }
+.report-disclaimer { padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.8; color: var(--muted); }
+.gpa-assumptions { margin: 22px 0; font-size: 12px; line-height: 1.9; color: var(--muted); }
+.gpa-assumptions summary { cursor: pointer; color: #003594; font-weight: 600; }
+.gpa-assumptions p { margin-top: 12px; }
+#team-gpa-rows th { white-space: normal; color: #213e67; font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--line); background: #fff; }
+
+@media (min-width: 1600px) {
+  main { padding: 40px 45px; }
+  .review-workspace { grid-template-columns: 290px minmax(0,1fr); gap: 24px; }
+  .detail-panel { padding-left: 32px; padding-right: 32px; }
+  td { padding-top: 24px; padding-bottom: 24px; }
+}
+@media (max-width: 1200px) {
+  .app-shell { grid-template-columns: 205px minmax(0,1fr); }
+  .sidebar { padding-left: 12px; padding-right: 12px; }
+  .brand { padding: 0 5px; font-size: 16px; gap: 9px; }
+  .brand-sub { font-size: 8px; }
+  .nav-item { font-size: 12px; padding-left: 10px; }
+  main { padding: 26px 24px; }
+  .topbar { padding: 22px 24px; }
+  .heading-row { align-items: flex-start; padding: 29px; }
+  .hero-caption { display: none; }
+  .hero-action { align-self: flex-end; max-width: 180px; }
+  .review-workspace { grid-template-columns: 230px minmax(0,1fr); gap: 15px; }
+  .detail-panel { padding-left: 18px; padding-right: 18px; }
+  .detail-controls { flex-wrap: wrap; }
+  .stat { padding: 20px 18px; }
+  .stat::after { right: 16px; }
+}
+@media (max-width: 1000px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { padding: 20px 24px; }
+  .brand { font-size: 18px; }
+  .brand-sub { font-size: 9px; }
+  .workspace-label, .sidebar-note, .advisor-account { display: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+  .nav-item { width: auto; padding: 11px 14px; }
+  h1 { font-size: 38px; }
+  .hero-action { max-width: none; }
+  .review-workspace { grid-template-columns: 250px minmax(0,1fr); }
+}
+@media (max-width: 700px) {
+  .sidebar { padding: 20px 18px 16px; }
+  .brand { font-size: 17px; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 20px; }
+  .nav-item { font-size: 12px; padding: 10px; min-height: 47px; gap: 7px; }
+  .nav-item span { font-size: 18px; width: 20px; }
+  .topbar { padding: 15px 18px; gap: 10px; font-size: 11px; }
+  .slash { padding: 0 6px; }
+  .demo-badge { padding: 5px 9px; font-size: 10px; }
+  main { padding: 20px 16px 26px; }
+  .heading-row { flex-direction: column; gap: 22px; padding: 26px 22px; border-radius: 18px; }
+  h1 { font-size: clamp(29px, 6.5vw, 40px); letter-spacing: -1.2px; }
+  .intro { font-size: 13px; }
+  .hero-action { align-self: stretch; }
+  .hero-action .button { width: 100%; }
+  .sync-strip { font-size: 10px; }
+  .stats { gap: 10px; grid-template-columns: 1fr; }
+  .stat { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 18px 20px; }
+  .stat::after { display: none; }
+  .stat strong { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; font-size: 31px; }
+  .stat small { grid-row: 2; font-size: 11px; }
+  .review-workspace { grid-template-columns: 1fr; gap: 18px; }
+  .roster-panel { padding: 20px 16px 16px; }
+  .roster-fields { gap: 12px; }
+  input, select, .roster-fields select { font-size: 16px; padding: 10px; }
+  .athlete-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .athlete-button { padding: 11px 7px; gap: 7px; }
+  .athlete-avatar { width: 28px; height: 34px; border-radius: 9px; font-size: 10px; }
+  .athlete-button strong { font-size: 11px; }
+  .athlete-button small { font-size: 10px; }
+  .athlete-indicator { min-width: 15px; height: 15px; font-size: 9px; }
+  .detail-panel { padding: 23px 18px 0; }
+  .detail-heading h2 { font-size: 27px; }
+  .detail-heading .eyebrow { font-size: 8px; }
+  .detail-controls { gap: 15px; padding-top: 23px; }
+  .snapshot-label { width: 100%; }
+  .snapshot-label select { font-size: 16px; }
+  .detail-panel .table-wrap { overflow: visible; }
+  .detail-panel table { display: block; }
+  .detail-panel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  #grade-rows { display: grid; gap: 12px; }
+  #grade-rows tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--line); border-radius: 13px; padding: 16px; gap: 16px 8px; }
+  #grade-rows td { border: 0; padding: 0; min-width: 0; white-space: normal; }
+  #grade-rows td:first-child { grid-column: 1 / 4; }
+  #grade-rows td:last-child { grid-column: 1 / 4; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #edf1f7; padding-top: 12px; }
+  #grade-rows td:not(:first-child)::before { content: attr(data-label); display: block; color: #596b80; font-size: 10px; font-weight: 400; margin-bottom: 6px; }
+  #grade-rows td:last-child::before { margin-bottom: 0; }
+  .course-code { font-size: 14px; }
+  .course-name { font-size: 11px; }
+  .grade-value { font-size: 20px; }
+  .delta { font-size: 12px; }
+  .support-row { flex-direction: column; align-items: stretch; gap: 16px; }
+  .support-row h3 { font-size: 14px; }
+  .page-footer { flex-direction: column; gap: 7px; }
+  dialog { padding: 23px 18px; width: calc(100% - 24px); border-radius: 18px; }
+  .report-toolbar h2 { font-size: 23px; }
+  .report-toolbar .eyebrow { font-size: 8px; }
+  .report-options { align-items: stretch; flex-direction: column; }
+  .report-actions { flex-wrap: wrap; }
+  .report-actions .button { flex: 1; }
+  dialog table { min-width: 550px; }
+}
+@media (max-width: 360px) {
+  .athlete-list { grid-template-columns: 1fr; }
+  .athlete-button strong { font-size: 13px; }
+  .athlete-button small { font-size: 11px; }
+  .topbar { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media print {
+  @page { size: landscape; margin: 14mm; }
+  body { background: #fff; }
+  .app-shell { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+  dialog[open] { position: static; max-width: none; width: 100%; max-height: none; overflow: visible; border: 0; box-shadow: none; padding: 0; margin: 0; }
+  .report-toolbar { margin-bottom: 20px; }
+  .report-toolbar .icon-button, .report-options { display: none; }
+  .report-section { break-inside: avoid; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+}
+
+</style>
+  
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#"><span class="brand-mark">R<span>↗</span></span><span>RUNNER<span class="brand-sub">ACADEMIC CONNECT</span></span></a>
+      <div class="workspace-label">ADVISOR WORKSPACE</div>
+      <nav aria-label="Main"><a class="nav-item active" href="#overview" aria-current="page"><span aria-hidden="true">▦</span> Academic overview</a><button class="nav-item" id="nav-report"><span aria-hidden="true">▤</span> Weekly grade report</button><a class="nav-item" id="nav-team-gpa" href="#team-gpa-dialog"><span aria-hidden="true">▥</span> Team GPA</a><a class="nav-item" href="https://www.csub.edu/tutoring/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> CSUB tutoring</a></nav>
+      <div class="sidebar-note"><span class="small-kicker">BUILT FOR ACADEMIC SUPPORT</span><p>A clearer view.<br>A timely conversation.</p><span>Course progress supports advisor review. Official eligibility requires institutional certification.</span></div>
+      <div class="advisor-account"><span class="avatar">AD</span><div>Academic advisor<small>Demonstration account</small></div></div>
+    </aside>
+    <div class="page-shell">
+      <header class="topbar"><div>Academic services <span class="slash">/</span> <strong>Advisor home</strong></div><span class="demo-badge"><span></span> Demo workspace</span></header>
+      <main id="overview">
+        <div class="heading-row"><div><p class="eyebrow">FALL 2026 / ACADEMIC SUPPORT</p><h1>Big goals.<br>One week at a time<span>.</span></h1><p class="intro">Your athletes, their progress, and the support to move forward.</p></div><div class="hero-action"><span class="hero-caption">Your weekly check-in starts here</span><button class="button primary" id="report-button">Create weekly report <span aria-hidden="true">↗</span></button></div></div>
+        <div class="sync-strip"><span><span class="status-dot"></span> Demo snapshots ready · <span id="as-of"></span></span><span>Canvas not connected</span></div>
+        <section class="stats" aria-label="Assigned athlete summary"><article class="stat"><span>Assigned athletes</span><strong id="total-stat">—</strong><small>Your demonstration caseload</small></article><article class="stat"><span>Athletes to review</span><strong id="review-stat">—</strong><small>At least one available grade below 70%</small></article><article class="stat"><span>Unavailable course grades</span><strong id="unavailable-stat">—</strong><small>Follow up before drawing conclusions</small></article></section>
+        <section class="review-workspace" aria-label="Athlete grade review">
+          <div class="roster-panel"><div class="panel-title"><h2>My athletes</h2><span id="roster-count"></span></div><label class="search-label" for="athlete-search">Find an athlete</label><input id="athlete-search" type="search" placeholder="Search code or sport…" autocomplete="off"><div class="roster-fields"><label class="filter-label" for="sport-filter">Team<select id="sport-filter"><option value="all">All teams</option><option>Basketball</option><option>Soccer</option><option>Track &amp; field</option><option>Volleyball</option><option>Swimming &amp; diving</option></select></label><label class="filter-label" for="roster-filter">Grade status<select id="roster-filter"><option value="all">All athletes</option><option value="review">Below 70%</option><option value="unavailable">Unavailable grades</option></select></label></div><div class="athlete-list" id="athlete-list" aria-label="Select an assigned athlete"></div><div class="roster-pagination" aria-label="Roster pages"><button type="button" id="roster-previous" aria-label="Previous roster page">←</button><span id="roster-page"></span><button type="button" id="roster-next" aria-label="Next roster page">→</button></div></div>
+          <div class="detail-panel" id="detail-panel"><div class="detail-heading"><div><p class="eyebrow">ATHLETE ACADEMIC SNAPSHOT</p><h2 id="athlete-code"></h2><p id="athlete-meta" class="muted"></p></div><span class="read-only">Read only</span></div><div class="athlete-insight" id="athlete-insight" aria-live="polite"></div>
+            <div class="detail-controls"><div><h3>Course progress</h3><p class="muted small">Published course totals · compared with the prior week</p></div><label class="snapshot-label" for="snapshot-select">Report week<select id="snapshot-select"><option value="2026-12-01">Dec 1, 2026</option><option value="2026-11-24">Nov 24, 2026</option></select></label></div>
+            <div class="table-wrap"><table><caption class="sr-only">Selected athlete course grades and weekly changes</caption><thead><tr><th scope="col">Course</th><th scope="col">Current</th><th scope="col">Prior week</th><th scope="col">Change</th><th scope="col">Review</th></tr></thead><tbody id="grade-rows"></tbody></table></div>
+            <div class="detail-footer"><span class="info-symbol" aria-hidden="true">i</span><p>Unavailable does not mean zero. Canvas course totals may differ from official final grades and GPA.</p></div>
+            <div class="support-row"><div><h3>Connect progress to support</h3><p class="muted small">Explore current university tutoring resources.</p></div><a class="button secondary" href="https://www.csub.edu/tutoring/" target="_blank" rel="noopener noreferrer">Find CSUB tutoring ↗</a></div>
+          </div>
+        </section>
+        <p id="live-status" class="sr-only" role="status" aria-live="polite"></p>
+        <footer class="page-footer"><strong>Class-project prototype</strong><span>All records are fictional. Athlete codes are display aliases, not anonymization. No university sign-in, live records, or appointment tracking.</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="team-gpa-dialog" aria-labelledby="team-gpa-title">
+    <div class="report-toolbar"><div><p class="eyebrow">TEAM ACADEMIC SUMMARY · FICTIONAL DATA</p><h2 id="team-gpa-title">Team GPA</h2></div><button class="icon-button" id="close-team-gpa" aria-label="Close team GPA">×</button></div>
+    <div class="report-options"><label for="team-snapshot-select">Report week<select id="team-snapshot-select"><option value="2026-12-01">Dec 1, 2026</option><option value="2026-11-24">Nov 24, 2026</option></select></label><span class="read-only">Illustrative · 4.00 scale</span></div>
+    <p class="report-meta" id="team-gpa-meta" aria-live="polite"></p>
+    <div class="table-wrap"><table><caption class="sr-only">Team GPA estimates weighted by GPA credits across all assigned team members</caption><thead><tr><th scope="col">Team</th><th scope="col">Athletes</th><th scope="col">Prior cumulative GPA</th><th scope="col">Modeled term GPA</th><th scope="col">Projected cumulative GPA</th><th scope="col">Available term credits</th></tr></thead><tbody id="team-gpa-rows"></tbody></table></div>
+    <details class="gpa-assumptions"><summary>How team GPA is calculated</summary><p>Team GPA pools quality points and GPA credits across every athlete on the team; it is not a simple average of athlete GPAs. Term GPA includes only courses with available grades. Projected cumulative GPA combines prior records with the modeled term. A range assumes F / 0.0 through A / 4.0 for unavailable grades. The illustrative scale is A ≥90% = 4.0, B ≥80% = 3.0, C ≥70% = 2.0, D ≥60% = 1.0, and F &lt;60% = 0.0. No plus/minus, repeats, withdrawals, or pass/fail adjustments.</p></details>
+    <p class="report-disclaimer">All five teams and 104 athlete records use fictional data. These estimates are not official CSUB GPAs or NCAA eligibility determinations.</p>
+  </dialog>
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <div class="report-toolbar"><div><p class="eyebrow">SIMULATED REPORT</p><h2 id="report-title">Weekly grade report</h2></div><button class="icon-button" id="close-report" aria-label="Close report">×</button></div>
+    <div class="report-options"><div class="report-filters"><label for="report-team">Team<select id="report-team"><option value="all">All teams</option><option>Basketball</option><option>Soccer</option><option>Track &amp; field</option><option>Volleyball</option><option>Swimming &amp; diving</option></select></label><label for="report-scope">Include<select id="report-scope"><option value="selected">Selected athlete</option><option value="all">Team roster</option></select></label></div><div class="report-actions"><button class="button secondary" id="download-report">Download demo CSV</button><button class="button primary" id="print-report">Print / save PDF</button></div></div>
+    <div id="report-content"></div><p class="report-disclaimer">FICTIONAL DEMONSTRATION · Not an official academic or NCAA eligibility record. This report does not contain live student data.</p>
+  </dialog>
+<script>
+'use strict';
+
+// Fictional fixtures only. No API calls, student records, or authentication.
+const SNAPSHOTS = ['2026-12-01', '2026-11-24', '2026-11-17'];
+const ATHLETE_TEMPLATES = [
+  { id: 'SA-7K42', sport: 'Basketball', year: 'Sophomore', courses: [
+    { code: 'ECON 201', name: 'Principles of Economics', scores: [76, 72, 74] },
+    { code: 'ENG 102', name: 'College Composition', scores: [85, 83, 80] },
+    { code: 'BIO 110', name: 'Introduction to Biology', scores: [null, null, 81] },
+    { code: 'HIST 120', name: 'World History', scores: [91, 90, 90] }
+  ] },
+  { id: 'SA-3M18', sport: 'Soccer', year: 'Junior', courses: [
+    { code: 'PSY 301', name: 'Research Methods', scores: [88, 86, 85] },
+    { code: 'STAT 210', name: 'Applied Statistics', scores: [68, 73, 75] },
+    { code: 'COMM 220', name: 'Public Speaking', scores: [93, 91, 89] }
+  ] },
+  { id: 'SA-9R56', sport: 'Track & field', year: 'Freshman', courses: [
+    { code: 'MATH 101', name: 'College Mathematics', scores: [67, 65, 69] },
+    { code: 'ENG 101', name: 'Writing Foundations', scores: [85, 82, 80] },
+    { code: 'CHEM 110', name: 'General Chemistry', scores: [null, 77, 79] }
+  ] },
+  { id: 'SA-2D83', sport: 'Volleyball', year: 'Senior', courses: [
+    { code: 'MGMT 310', name: 'Organizational Behavior', scores: [92, 89, 88] },
+    { code: 'ACCT 220', name: 'Financial Accounting', scores: [81, 82, 80] },
+    { code: 'PHIL 210', name: 'Ethics', scores: [89, 87, 85] }
+  ] },
+  { id: 'SA-5T29', sport: 'Swimming & diving', year: 'Sophomore', courses: [
+    { code: 'BIO 210', name: 'Human Anatomy', scores: [78, 80, 83] },
+    { code: 'SOC 100', name: 'Introduction to Sociology', scores: [86, 84, 82] },
+    { code: 'MATH 120', name: 'Quantitative Reasoning', scores: [74, 71, 69] }
+  ] }
+];
+// Stable, unique demonstration IDs. Codes do not identify real students.
+const ROSTER_GROUPS = [
+  { prefix: 'BB', count: 10 },
+  { prefix: 'SC', count: 25 },
+  { prefix: 'TF', count: 30 },
+  { prefix: 'VB', count: 14 },
+  { prefix: 'SD', count: 25 }
+];
+const ATHLETES = ROSTER_GROUPS.flatMap((group, groupIndex) => {
+  const template = ATHLETE_TEMPLATES[groupIndex];
+  return Array.from({ length: group.count }, (_, index) => {
+    const serial = ROSTER_GROUPS.slice(0, groupIndex).reduce((sum, item) => sum + item.count, 0) + index;
+    const yearIndex = index % 4;
+    let seed = serial + 817;
+    const random = () => { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; };
+    const clamp = value => Math.round(Math.max(0, Math.min(100, value)) * 10) / 10;
+    const priorCredits = [index % 2 === 0 ? 0 : 15, 30, 60, 90][yearIndex];
+    const priorGpa = priorCredits === 0 ? null : Math.round((1.85 + random() * 2.1) * 100) / 100;
+    const base = [59, 67, 74, 80, 86, 91, 96][serial % 7];
+    const pool = [...template.courses, ...ATHLETE_TEMPLATES.flatMap(item => item.courses)];
+    const distinct = [...new Map(pool.map(course => [course.code, course])).values()].slice(0, 5);
+    return {
+      id: `SA-${group.prefix}${String(index + 1).padStart(3, '0')}`,
+      sport: template.sport,
+      year: ['Freshman', 'Sophomore', 'Junior', 'Senior'][yearIndex],
+      priorCredits,
+      priorQualityPoints: priorGpa === null ? 0 : priorGpa * priorCredits,
+      courses: distinct.map((course, courseIndex) => {
+        const oldest = clamp(base + (random() - 0.5) * 21);
+        const previous = clamp(oldest + (random() - 0.5) * 10);
+        const current = clamp(previous + (random() - 0.5) * 12);
+        const missing = serial % 9 === 4 && courseIndex === 2;
+        return { code: course.code, name: course.name, credits: /^(BIO|CHEM)/.test(course.code) ? 4 : 3, scores: [missing ? null : current, missing && serial % 2 === 0 ? null : previous, oldest] };
+      })
+    };
+  });
+});
+const PAGE_SIZE = 10;
+const state = { selected: ATHLETES[0].id, snapshot: 0, query: '', sport: 'all', filter: 'all', page: 0 };
+const $ = id => document.getElementById(id);
+const dateLabel = value => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`));
+const scoreLabel = score => score === null ? 'Unavailable' : `${score}%`;
+const needsReview = athlete => athlete.courses.some(course => course.scores[state.snapshot] !== null && course.scores[state.snapshot] < 70);
+const hasUnavailable = athlete => athlete.courses.some(course => course.scores[state.snapshot] === null);
+const selectedAthlete = () => ATHLETES.find(athlete => athlete.id === state.selected);
+const changeLabel = (current, previous) => current === null || previous === null ? '—' : current === previous ? 'No change' : `${current > previous ? '+' : ''}${Number((current - previous).toFixed(1))} pp`;
+
+// Illustrative whole-letter scale only, not an asserted CSUB grading policy.
+const gradePoints = score => score >= 90 ? 4 : score >= 80 ? 3 : score >= 70 ? 2 : score >= 60 ? 1 : 0;
+function projectTeamGpa(athletes, snapshot = state.snapshot) {
+  let knownCredits = 0, missingCredits = 0, termQualityPoints = 0;
+  const priorCredits = athletes.reduce((sum, athlete) => sum + athlete.priorCredits, 0);
+  const priorQualityPoints = athletes.reduce((sum, athlete) => sum + athlete.priorQualityPoints, 0);
+  for (const course of athletes.flatMap(athlete => athlete.courses)) {
+    const score = course.scores[snapshot];
+    if (score === null) missingCredits += course.credits;
+    else { knownCredits += course.credits; termQualityPoints += gradePoints(score) * course.credits; }
+  }
+  const termCredits = knownCredits + missingCredits;
+  const cumulativeCredits = priorCredits + termCredits;
+  const totalPoints = priorQualityPoints + termQualityPoints;
+  return {
+    prior: priorCredits ? priorQualityPoints / priorCredits : null,
+    term: knownCredits ? termQualityPoints / knownCredits : null,
+    knownCredits, missingCredits, termCredits,
+    low: cumulativeCredits ? totalPoints / cumulativeCredits : null,
+    high: cumulativeCredits ? (totalPoints + 4 * missingCredits) / cumulativeCredits : null
+  };
+}
+const formatGpa = value => value === null ? '—' : value.toFixed(2);
+const projectionLabel = gpa => gpa.missingCredits ? `${formatGpa(gpa.low)}–${formatGpa(gpa.high)}` : formatGpa(gpa.low);
+function renderTeamGpa() {
+  $('team-snapshot-select').value = SNAPSHOTS[state.snapshot];
+  $('team-gpa-meta').textContent = `Week of ${dateLabel(SNAPSHOTS[state.snapshot])} · All 104 assigned athletes · Includes each full team regardless of roster search or filter. Cumulative ranges reflect unavailable grades.`;
+  const rows = document.createDocumentFragment();
+  for (const template of ATHLETE_TEMPLATES) {
+    const athletes = ATHLETES.filter(athlete => athlete.sport === template.sport);
+    const gpa = projectTeamGpa(athletes);
+    const row = make('tr');
+    const heading = make('th', '', template.sport);
+    heading.scope = 'row';
+    row.append(heading);
+    [athletes.length, formatGpa(gpa.prior), formatGpa(gpa.term), `${projectionLabel(gpa)}${gpa.missingCredits ? ' (range)' : ''}`, `${gpa.knownCredits} / ${gpa.termCredits}`].forEach(value => row.append(make('td', '', value)));
+    rows.append(row);
+  }
+  $('team-gpa-rows').replaceChildren(rows);
+}
+
+function make(tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value !== undefined) element.textContent = value;
+  return element;
+}
+
+function courseRows(athlete) {
+  const fragment = document.createDocumentFragment();
+  for (const course of athlete.courses) {
+    const current = course.scores[state.snapshot];
+    const previous = course.scores[state.snapshot + 1];
+    const row = make('tr');
+    const title = make('td');
+    title.append(make('span', 'course-code', course.code), make('span', 'course-name', `${course.name} · ${course.credits} credits`));
+    const currentCell = make('td', current === null ? 'muted' : 'grade-value', scoreLabel(current));
+    const priorCell = make('td', 'muted', scoreLabel(previous));
+    const deltaClass = current === null || previous === null || current === previous ? '' : current > previous ? ' up' : ' down';
+    const delta = make('td', `delta${deltaClass}`, changeLabel(current, previous));
+    const status = current === null ? ['unavailable', 'Follow up'] : current < 70 ? ['review', 'Below 70%'] : ['available', 'Available'];
+    const statusCell = make('td');
+    statusCell.append(make('span', `pill ${status[0]}`, status[1]));
+    row.append(title, currentCell, priorCell, delta, statusCell);
+    [title, currentCell, priorCell, delta, statusCell].forEach((cell, index) => cell.setAttribute('data-label', ['Course', 'Current', 'Prior week', 'Change', 'Review'][index]));
+    fragment.append(row);
+  }
+  return fragment;
+}
+
+function renderRoster() {
+  const matches = ATHLETES.filter(athlete => (state.sport === 'all' || athlete.sport === state.sport) && `${athlete.id} ${athlete.sport}`.toLowerCase().includes(state.query.toLowerCase()) && (state.filter === 'all' || state.filter === 'review' && needsReview(athlete) || state.filter === 'unavailable' && hasUnavailable(athlete)));
+  $('roster-count').textContent = `${matches.length} of ${ATHLETES.length}`;
+  const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+  state.page = Math.min(state.page, pages - 1);
+  $('roster-page').textContent = `Page ${state.page + 1} of ${pages}`;
+  $('roster-previous').disabled = state.page === 0;
+  $('roster-next').disabled = state.page >= pages - 1;
+  const list = $('athlete-list');
+  list.replaceChildren();
+  if (!matches.length) list.append(make('p', 'empty-state', 'No matching athletes. Try another code, sport, or filter.'));
+  for (const athlete of matches.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE)) {
+    const button = make('button', 'athlete-button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(athlete.id === state.selected));
+    button.setAttribute('aria-label', `${athlete.id}, ${athlete.sport}${needsReview(athlete) ? ', below review threshold' : ''}${hasUnavailable(athlete) ? ', unavailable grades' : ''}`);
+    const identity = make('span');
+    identity.className = 'athlete-identity';
+    identity.append(make('strong', '', athlete.id), make('small', '', athlete.sport));
+    const badge = make('span', 'athlete-avatar', athlete.id.slice(3, 5));
+    badge.setAttribute('aria-hidden', 'true');
+    button.append(badge, identity);
+    if (needsReview(athlete) || hasUnavailable(athlete)) {
+      const indicator = make('span', 'athlete-indicator', '!');
+      indicator.setAttribute('aria-hidden', 'true');
+      button.append(indicator);
+    }
+    button.addEventListener('click', () => { state.selected = athlete.id; renderDetail(); renderRoster(); announce(`${athlete.id} course progress loaded.`); if (window.matchMedia?.('(max-width: 700px)').matches) { $('detail-panel').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); } });
+    list.append(button);
+  }
+}
+
+function announce(message) { $('live-status').textContent = message; }
+
+function renderDetail() {
+  const athlete = selectedAthlete();
+  $('athlete-code').textContent = athlete.id;
+  $('athlete-meta').textContent = `${athlete.sport} · ${athlete.year} · ${athlete.courses.length} courses`;
+  $('grade-rows').replaceChildren(courseRows(athlete));
+  const below = athlete.courses.filter(course => course.scores[state.snapshot] !== null && course.scores[state.snapshot] < 70).length;
+  const missing = athlete.courses.filter(course => course.scores[state.snapshot] === null).length;
+  $('athlete-insight').className = `athlete-insight ${below || missing ? 'attention' : 'clear'}`;
+  $('athlete-insight').textContent = below || missing ? `${below ? `${below} ${below === 1 ? 'course' : 'courses'} below 70%` : ''}${below && missing ? ' · ' : ''}${missing ? `${missing} unavailable ${missing === 1 ? 'grade' : 'grades'}` : ''} — review course details below.` : 'All available course grades are at or above 70%.';
+}
+
+function render() {
+  $('total-stat').textContent = ATHLETES.length;
+  $('review-stat').textContent = ATHLETES.filter(needsReview).length;
+  $('unavailable-stat').textContent = ATHLETES.reduce((total, athlete) => total + athlete.courses.filter(course => course.scores[state.snapshot] === null).length, 0);
+  $('as-of').textContent = `${dateLabel(SNAPSHOTS[state.snapshot])}, 8:00 a.m. PT (simulated)`;
+  renderRoster(); renderDetail();
+  if ($('report-dialog').open) renderReport();
+  if ($('team-gpa-dialog').open) renderTeamGpa();
+}
+
+function reportAthletes() {
+  if ($('report-scope').value === 'selected') return [selectedAthlete()];
+  return ATHLETES.filter(athlete => $('report-team').value === 'all' || athlete.sport === $('report-team').value);
+}
+
+function renderReport() {
+  const content = $('report-content');
+  const athletes = reportAthletes();
+  const reportLabel = $('report-scope').value === 'selected' ? `${selectedAthlete().id} · ${selectedAthlete().sport}` : $('report-team').value === 'all' ? 'All teams' : $('report-team').value;
+  content.replaceChildren(make('p', 'report-meta', `${reportLabel} · ${athletes.length} ${athletes.length === 1 ? 'athlete' : 'athletes'} · Reporting week: ${dateLabel(SNAPSHOTS[state.snapshot])} · Compared with ${dateLabel(SNAPSHOTS[state.snapshot + 1])}. Snapshot captured at 8:00 a.m. PT (simulated). Review threshold: below 70%; this is not an eligibility rule.`));
+  for (const athlete of athletes) {
+    const section = make('section', 'report-section');
+    section.append(make('h3', '', athlete.id), make('p', '', `${athlete.sport} · ${athlete.year}`));
+    const wrap = make('div', 'table-wrap');
+    const table = make('table');
+    const caption = make('caption', 'sr-only', `${athlete.id} simulated weekly course grades`);
+    const head = make('thead');
+    const heading = make('tr');
+    ['Course', 'Current', 'Prior week', 'Change', 'Review'].forEach(text => { const cell = make('th', '', text); cell.scope = 'col'; heading.append(cell); });
+    head.append(heading);
+    const body = make('tbody'); body.append(courseRows(athlete));
+    table.append(caption, head, body); wrap.append(table); section.append(wrap); content.append(section);
+  }
+}
+
+function openReport() {
+  if ($('report-scope').value === 'selected') $('report-team').value = selectedAthlete().sport;
+  renderReport(); $('report-dialog').showModal();
+}
+
+function csvCell(value) { return `"${String(value).replaceAll('"', '""')}"`; }
+function downloadReport() {
+  const rows = [['FICTIONAL CLASS-PROJECT DATA — NOT AN OFFICIAL RECORD'], ['Report week', 'Athlete code', 'Sport', 'Course', 'Course title', 'Course credits', 'Current grade', 'Prior grade', 'Change', 'Status']];
+  for (const athlete of reportAthletes()) for (const course of athlete.courses) {
+    const current = course.scores[state.snapshot], previous = course.scores[state.snapshot + 1];
+    rows.push([SNAPSHOTS[state.snapshot], athlete.id, athlete.sport, course.code, course.name, course.credits, scoreLabel(current), scoreLabel(previous), changeLabel(current, previous), current === null ? 'Unavailable — follow up' : current < 70 ? 'Below review threshold (70%)' : 'Available']);
+  }
+  const blob = new Blob(['\uFEFF', rows.map(row => row.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const scope = $('report-scope').value === 'selected' ? selectedAthlete().id : $('report-team').value === 'all' ? 'all-teams' : $('report-team').value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const link = make('a'); link.href = url; link.download = `fictional-weekly-report-${scope}-${SNAPSHOTS[state.snapshot]}.csv`;
+  document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$('athlete-search').addEventListener('input', event => { state.query = event.target.value; state.page = 0; renderRoster(); announce(`${$('roster-count').textContent} athletes match.`); });
+$('sport-filter').addEventListener('change', event => { state.sport = event.target.value; state.page = 0; renderRoster(); announce(`${$('roster-count').textContent} athletes match.`); });
+$('roster-filter').addEventListener('change', event => { state.filter = event.target.value; state.page = 0; renderRoster(); announce(`${$('roster-count').textContent} athletes match.`); });
+$('roster-previous').addEventListener('click', () => { state.page = Math.max(0, state.page - 1); renderRoster(); announce($('roster-page').textContent); });
+$('roster-next').addEventListener('click', () => { state.page += 1; renderRoster(); announce($('roster-page').textContent); });
+$('snapshot-select').addEventListener('change', event => { state.snapshot = SNAPSHOTS.indexOf(event.target.value); render(); announce(`Snapshot changed to ${dateLabel(SNAPSHOTS[state.snapshot])}.`); });
+$('report-button').addEventListener('click', openReport);
+$('nav-report').addEventListener('click', openReport);
+$('nav-team-gpa').addEventListener('click', event => { event.preventDefault(); renderTeamGpa(); $('team-gpa-dialog').showModal(); });
+$('close-team-gpa').addEventListener('click', () => $('team-gpa-dialog').close());
+$('team-snapshot-select').addEventListener('change', event => { state.snapshot = SNAPSHOTS.indexOf(event.target.value); $('snapshot-select').value = event.target.value; render(); announce(`Team GPA updated to ${dateLabel(SNAPSHOTS[state.snapshot])}.`); });
+$('close-report').addEventListener('click', () => $('report-dialog').close());
+$('report-scope').addEventListener('change', () => {
+  if ($('report-scope').value === 'selected') $('report-team').value = selectedAthlete().sport;
+  renderReport();
+});
+$('report-team').addEventListener('change', () => { $('report-scope').value = 'all'; renderReport(); });
+$('download-report').addEventListener('click', downloadReport);
+$('print-report').addEventListener('click', () => window.print());
+render();
+
+</script>
+</body>
+</html>
