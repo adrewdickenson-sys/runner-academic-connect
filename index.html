@@ -290,6 +290,9 @@ dialog::backdrop { background: #00144c80; backdrop-filter: blur(5px); }
 .brand-sub { font-size: 11px; letter-spacing: .025em; margin-top: 4px; line-height: 1.4; }
 @media (max-width: 760px) { .brand-logo { width: 51px; height: 42px; } .brand { font-size: 16px; } .brand-sub { font-size: 10px; } }
 
+.champions-banner { margin-top: 30px; padding: 26px 22px; border-radius: 18px; border-top: 4px solid var(--gold); background: linear-gradient(110deg, #003594, #001a70); color: #ffc72c; text-align: center; font: 800 clamp(15px, 2vw, 25px)/1.5 Manrope, sans-serif; letter-spacing: .07em; text-wrap: balance; }
+@media print { .champions-banner { display: none; } }
+
 </style>
   
 </head>
@@ -319,6 +322,7 @@ dialog::backdrop { background: #00144c80; backdrop-filter: blur(5px); }
         </section>
         <p id="live-status" class="sr-only" role="status" aria-live="polite"></p>
         <footer class="page-footer"><strong>Class-project prototype</strong><span>All records are fictional. Athlete codes are display aliases, not anonymization. No university sign-in, live records, or appointment tracking.</span></footer>
+        <div class="champions-banner">BUILDING CHAMPIONS, GRADUATING LEADERS</div>
       </main>
     </div>
   </div>
